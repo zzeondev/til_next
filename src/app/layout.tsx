@@ -1,13 +1,20 @@
+import React from "react";
 import "./globals.css";
+import styles from "@/app/layout.module.css";
+import Link from "next/link";
+
 interface RootLayoutProps {
   children: React.ReactNode;
 }
-function layout({ children }: RootLayoutProps) {
+
+function RootLayout({ children }: RootLayoutProps) {
   return (
     <html>
       <body>
-        <div className="wrap">
-          <header>상단</header>
+        <div className={styles.container}>
+          <header>
+            <Link href={"/"}>👕 Shopping Mall 👔</Link>
+          </header>
           <main>{children}</main>
           <footer>하단</footer>
         </div>
@@ -16,4 +23,4 @@ function layout({ children }: RootLayoutProps) {
   );
 }
 
-export default layout;
+export default RootLayout;
